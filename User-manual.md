@@ -5,15 +5,18 @@ This section assumes that you are running a linux machine. The commands will not
 Quickstart
 ----------
 
-The simulation can be executed with the following command:
+The simulation is executed with the following command:
 
 ```
-    ./irt config/scenario_nominal.json
+    ./irt <program> config/scenario_nominal.json
 ```
+Two arguments are obligatory:
+- the program to run: default option is `simulator`
+- the configuration file for the scenario. Point to some json file.
 
 Note that this command should be executed in the folder where the binary is downloaded. The command runs the simulation for the nominal scenario. The last parameter always indicates the configuration file for the planetary environment which should be used. In this example, the environment for the *nominal scenario* is used. Furthermore, the simulation assumes that a file exists at the relative path config/config.json. This file is automatically loaded.
 
-The results of the simulation are stored in a csv data file, which can be easily loaded by Matlab or some csv reader. The default location of the data file is *Debug/data.dat*. Ensure that the *Debug* folder exists before running the simulator.
+The results of the simulation are stored in a data file, which can be easily loaded by Matlab or some csv reader. The default location of the data file is *Debug/data.dat*. Ensure that the *Debug* folder exists before running the simulator.
 
 Runtime options
 ---------------
