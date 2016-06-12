@@ -30,7 +30,7 @@ Several options can be passed to the simulation to alter application settings. T
 The options are supplied as the first arguments. The scenario configuration file is always the last argument. This configuration file is also obligatory. Table lists the options that can be supplied.
 
 | Option               | Argument  |
-|----------------------|-----------|
+|----------------------|----------------------|
 |`-c / --config [path]`|Provide a custom application configuration file, located at `path`|
 |`-i / --iterations [num]`|The number, `num` of consecutive times every ray should be simulated. This is used for the Monte-Carlo approach. An increase in iterations will increase the number of measurements|
 |`-h / --help`|Print a help text|
