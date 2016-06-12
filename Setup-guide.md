@@ -33,13 +33,12 @@ Install git:
 
 Ensure that the required build packages and libraries are installed. The minimum required gcc is gcc 4.9.
 
-```sudo add-apt-repository ppa:ubuntu-toolchain-r/test
-
+```
+sudo add-apt-repository ppa:ubuntu-toolchain-r/test
 sudo apt-get update
-
 sudo apt-get upgrade
-
-sudo apt-get install build-essential g++ gcc python-dev autotools-dev libicu-dev build-essential libbz2-dev libstdc++```
+sudo apt-get install build-essential g++ gcc python-dev autotools-dev libicu-dev build-essential libbz2-dev libstdc++
+```
 
 #### Step 3
 
@@ -51,11 +50,13 @@ Install the boost libraries. The minimum required version is libboost-1.55.
 
 The next step is to download and compile the json library, *jsoncpp*. This library requires the software configuration tool *scons*, so that needs to be installed as well. Note that the version number of gcc might vary on your system. In the example below, gcc-4.9.2 is used:
 
-`sudo apt-get install scons`
-`git clone https://github.com/open-source-parsers/jsoncpp.git`
-`cd jsoncpp`
-`scons platform=linux-gcc`
-`sudo cp libs/linux-gcc-4.9.2/libjson_linux-gcc-4.9.2_libmt.so /usr/lib`
+```
+sudo apt-get install scons
+git clone https://github.com/open-source-parsers/jsoncpp.git
+cd jsoncpp
+scons platform=linux-gcc
+sudo cp libs/linux-gcc-4.9.2/libjson_linux-gcc-4.9.2_libmt.so /usr/lib
+```
 
 #### Step 5
 
