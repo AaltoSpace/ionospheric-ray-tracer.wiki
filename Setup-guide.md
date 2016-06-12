@@ -33,13 +33,10 @@ Install git:
 
 Ensure that the required build packages and libraries are installed. The minimum required gcc is gcc 4.9.
 
-`sudo add-apt-repository ppa:ubuntu-toolchain-r/test
-
+```sudo add-apt-repository ppa:ubuntu-toolchain-r/test
 sudo apt-get update
-
 sudo apt-get upgrade
-
-sudo apt-get install build-essential g++ gcc python-dev autotools-dev libicu-dev build-essential libbz2-dev libstdc++`
+sudo apt-get install build-essential g++ gcc python-dev autotools-dev libicu-dev build-essential libbz2-dev libstdc++```
 
 #### Step 3
 
