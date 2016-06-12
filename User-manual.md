@@ -29,20 +29,16 @@ Several options can be passed to the simulation to alter application settings. T
 
 The options are supplied as the first arguments. The scenario configuration file is always the last argument. This configuration file is also obligatory. Table lists the options that can be supplied.
 
-\begin{tabularx}{\textwidth}{| l | X | }    %Column: in this case 3
-            \hline
-            \textbf{Option} & \textbf{Explanation} \\ %Heading
-            \hline
-            \hline
-            \texttt{-c | --config [path]} & Provide a custom application configuration file, located at \texttt{path}   \\  %Content
-            \texttt{-i | --iterations [num]} & The number, \texttt{num} of consecutive times every ray should be simulated. This is used for the Monte-Carlo approach. An increase in iterations will increase the number of measurements.  \\
-            \texttt{-h | --help}    & Print a help text \\  
-            \texttt{-o | --output [path]} & Store the output at the location indicated by \texttt{path}. It is advised to have \texttt{path} end with \texttt{.dat}, i.e. \texttt{/path/to/data.dat}    \\
-            \texttt{-p | --parallelism} & The number of threads to use for the simulation   \\
-            \texttt{-v | --verbose} & Verbose, display log output \\
-            \texttt{-vv} & Very verbose, display both log output and debug output \\
-            \hline
-            \end{tabularx}
+| Option               | Argument  |
+|----------------------|-----------|
+|`-c / --config [path]`|Provide a custom application configuration file, located at `path`|
+|`-i / --iterations [num]`|The number, `num` of consecutive times every ray should be simulated. This is used for the Monte-Carlo approach. An increase in iterations will increase the number of measurements|
+|`-h / --help`|Print a help text|
+|`-o / --output [path]`|Store the output at the location indicated by `path`.|
+|`-p / --parallelism`|The number of threads to use for the simulation. For best results, ensure that this value equals the number of available processor cores on your system|
+|`-v / --verbose`|Verbose, display log output
+|`-vv`|Very verbose, display both log output and debug output|
+
 Fr example, to run the simulator on four threads, write the output to `mydata.dat` and use the configuration for the *max* scenario, one must use the following command:
 
 ```
