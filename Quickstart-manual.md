@@ -50,6 +50,7 @@ Configuration files
 
 The configuration of the simulation and the scenarios are stored in an application and scenario configuration file, respectively. The release download includes a folder, containing one application configuration file and scenario configuration files for several scenarios. These configurations are defined in *json* format. Some of the application configuration parameters can be overridden with the use of runtime options.
 
+### Scenario configuration file
 An example configuration file for a scenario is shown below . The parameters that define the planet, its atmosphere and its ionosphere are dictated in this configuration. Parameters are defined in key-value pairs. The key dictates the name of the parameter, i.e. “radius”. The value can be given as number, scientific notation, array or text string. The simulation assumes a certain format for each value, and therefore the format as shown in the example must be used. For example, the “radius” parameter uses an integer number value. The “surfaceNCO2” parameter uses scientific notation. Note that the latter value is stated in brackets. It is assumed that all parameter names, given in the example, are self-explanatory.
 
 A multilayer ionosphere is defined by adding an extra block with parameters to the “layer parameter”, which itself is an array. Example contains an ionosphere with two layers: the M2 and M1 layer. Further information about the json format is found at [http://json.org](http://json.org).
@@ -83,6 +84,57 @@ A multilayer ionosphere is defined by adding an extra block with parameters to t
             }]
         }
     }
+```
+
+### Application configuration file
+The application configuration file stores settings relevant to running the simulation, as well as global parameters. Currently, the following items can be set in the application configuration file:
+* parallelism: how many threats to use for the simulator
+* tracingLimit: the maximum number of tracings to perform per ray
+* frequencies: the range of frequencies to simulate. This setting contains a `min`,`step`, and `max` subsetting, which dictate the minimum and maximum frequencies, as well as the step size
+* SZA: Same as above, but for the solar zenith angle. This is the angle of the ray w.r.t to the Solar Zenith, i.e. pointing to the Sun. 
+* Azimuth: Same as above, but for the azimuth. The azimuth is defined as 0 degrees facing westward, and 180 degrees facing eastward
+* beacons: allows setting the position of the beacons, as well as the antenna type that they use
+* magneticFields: allows setting the origin, direction and magnitude of a magnetic field.
+
+The full syntax of an application configuration file is shown below:
+```
+{
+    "parallelism": 4,
+    "iterations": 1,
+    "tracingLimit": 5000,
+    "angularStepSize": "0.03491",
+    "frequencies": {
+        "min": 2500000,
+        "step": 1000000,
+        "max": 5500000
+    },
+    "SZA": {
+		"min": 0.0,
+		"step": 5,
+		"max": 75.0
+	},
+	"azimuth": {
+		"min": -0.0,
+		"step": 0.5,
+		"max": 0.0	
+	},
+	"beacons": [{
+            "latitudeOffset": 0,
+            "longitudeOffset": 0,
+            "antenna": {
+                "type": "IsotropicAntenna",
+                "nominalSignalPower": 0
+            }
+        }
+	],
+	"magneticFields": [{
+			"location": [0, 0, 0],
+			"direction": [0, 0, 1],
+			"type": "dipole",
+			"strength": 0.00005
+		}
+	]
+}
 ```
 
 Executing from source
