@@ -14,7 +14,9 @@ When passing the above argument to the application, a vtk file will be created w
 
 ### Output format
 **.dat format**
+
 Files which are exported in .dat format, contain a set of columns. From left to right, the columns contain the following information:
+
 1. Ray unique ID 
 2. X position of the ray, in meters
 3. Y position of the ray, in meters
